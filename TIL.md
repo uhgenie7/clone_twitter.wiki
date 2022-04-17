@@ -31,5 +31,22 @@
       />
     </AppLayout>
 ```
-5. 거의 비슷한 기능을 가졌지만 params가 살짝 다를 때 하나의 컴포넌트를 쓰는 게 나은가? 
- - 넘겨주는 prop이 너무 많으면 컴포넌트를 하나 더 만드는 게 좋다.
+5. 거의 비슷한 기능을 가졌지만 params가 살짝 다를 때 하나의 컴포넌트를 쓰는 게 나은가?   
+   - 넘겨주는 prop이 너무 많으면 컴포넌트를 하나 더 만드는 게 좋다.
+6. 중복되는 기능이 많다면 `커스텀 훅`을 만들자!
+   - 훅을 쓸 수 있는 조건: 반복문이나 조건문, 함수 안에서는 안 된다. 컴포넌트 안에서만 된다. (단, 뎁스 한 단계)
+   - 커스텀 훅은 예외이다. hooks 파일을 만들어서 관리한다.
+   - 평소에 중복을 제거하는 것처럼 만든다.
+```
+import { useState, useCallback } from "react";
+
+export default (initalValue = null) => {
+  const [value, setValue] = useState(initalValue);
+  const handler = useCallback((e) => {
+    setValue(e.target.value);
+  }, []);
+
+  return [value, handler];
+};
+```
+
