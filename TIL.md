@@ -5,6 +5,13 @@
 3. 반응형으로 구현할 경우 '모바일 우선 반응형'으로 시작하는 게 좋다.
 4. a 태그에 `target="_blank"`를 쓸 경우, 보안을 위해 반드시 `rel="noreferrer noopener"` 를 붙혀준다.
 5. 컨텐츠 사이의 간격이라는 `gutter` 뜻은 프론트엔드에서 흔히 쓰이는 용어이다. 보통 padding을 부여한다.
-6. 컴포넌트에 props로 넘겨주는 함수는 useCallback를 써야 함. 그래야 최적화가 됨!! - 함수를 캐싱한다!!!
+6. 컴포넌트에 props로 넘겨주는 함수는 **useCallback**를 써야 함. 그래야 최적화가 됨!! - 함수를 캐싱한다!!!
 7. useMemo는 값을 캐싱한다
 8. inline으로 컴포넌트 안에 객체 style={{}}를 주면 {} === {} 는 false 이므로 리액트는 이것이 다르다고 판단(버츄얼 돔), div 부분이 계속 리렌더링 된다!
+
+# 20220417
+
+1. 앤트디자인에서, Button에 `htmlType="submit"`를 넣으면 form이 전송이 된다.
+2. 앤트디자인에서, Form에 `onFinish={onSubmitForm}` 를 넣으면 submit 콜백 함수가 실행된다.
+3. 앤트디자인에서, `onFinish`는 자동으로 e.preventDefault 적용이 되어있다.
+
