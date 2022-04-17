@@ -14,4 +14,20 @@
 1. 앤트디자인에서, Button에 `htmlType="submit"`를 넣으면 form이 전송이 된다.
 2. 앤트디자인에서, Form에 `onFinish={onSubmitForm}` 를 넣으면 submit 콜백 함수가 실행된다.
 3. 앤트디자인에서, `onFinish`는 자동으로 e.preventDefault 적용이 되어있다.
-
+4. 페이지를 개발할 때, `<div></div>`로 atomic하게 시작하기보다는 컴포넌트로(prop까지 예측해서) 대충 골격을 짜놓고 시작하면 좋다. 
+```
+   <AppLayout>
+      <Head>
+        <title>내 프로필 | 트위터</title>
+      </Head>
+      <NicknameEditForm />
+      <FollowList
+        header="팔로잉 목록"
+        data={followingList}
+      />
+      <FollowList
+        header="팔로워 목록"
+        data={followerList}
+      />
+    </AppLayout>
+```
