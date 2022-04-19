@@ -107,3 +107,23 @@ const configureStore = () => {
   },
 ```
  - p가 포트!
+
+3. `combineReducers`는 리듀서를 합쳐준다. 리듀서는 기본적으로 함수이기 때문에 함수끼리 합치는 건 쉽지 않다. 이걸 도와주는 도구.
+```
+const rootReducer = combineReducers({
+  index: (state = {}, action) => {
+    switch (action.type) {
+      case HYDRATE:
+        console.log("HYDRATE", action);
+        return { ...state, ...action.payload };
+      default:
+        return state;
+    }
+  },
+  user,
+  post,
+});
+
+```
+- 리듀서를 합쳐주되, 처음은 index인 이유: 서버사이드 렌더링을 위한 HYDRATE 때문이다.
+- combineReducers를 쓰면 user, post의 initailState를 알아서 합쳐준다.
