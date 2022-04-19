@@ -106,4 +106,4 @@ const configureStore = () => {
     "build": "next build"
   },
 ```
--p가 포트!
+ - p가 포트!
