@@ -80,11 +80,7 @@ next는 새로운 객체를 만들어주었기 때문에 다르다. (당연함)
 1. 액션을 기록하게 만드는 법 : 리덕스에 미들웨어를 붙인다.
 ```
 import {
-  applyMiddleware,
-  compose,
-  createStore,
-  compose,
-  applyMiddleware,
+ import { applyMiddleware, compose, createStore } from "redux";
 } from "redux";
 import { composeWithDevTools } from "redux-devtools-extension";
 
