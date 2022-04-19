@@ -78,3 +78,26 @@ next는 새로운 객체를 만들어주었기 때문에 다르다. (당연함)
 
 # 20220419
 1. 액션을 기록하게 만드는 법 : 리덕스에 미들웨어를 붙인다.
+```
+import {
+  applyMiddleware,
+  compose,
+  createStore,
+  compose,
+  applyMiddleware,
+} from "redux";
+import { composeWithDevTools } from "redux-devtools-extension";
+
+const configureStore = () => {
+  const enhancer =
+    process.env.NODE_ENV === "production"
+      ? compose(applyMiddleware([]))
+      : composeWithDevTools(applyMiddleware([]));
+  const store = createStore(reducer, enhancer);
+  return store;
+};
+
+```
+- 히스토리가 쌓이면 메모리도 많이 잡아먹고 중앙 데이터가 어떻게 변하는지 보이기 때문에 보안에 취약하다.
+- 따라서 배포용일 땐 데브툴을 연결하지 않는다.
+- 사가나 썽크는 applyMiddleware 배열 안에 넣는다.
