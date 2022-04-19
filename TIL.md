@@ -85,10 +85,11 @@ import {
 import { composeWithDevTools } from "redux-devtools-extension";
 
 const configureStore = () => {
+ const middlewares = [];
   const enhancer =
     process.env.NODE_ENV === "production"
-      ? compose(applyMiddleware([]))
-      : composeWithDevTools(applyMiddleware([]));
+      ? compose(applyMiddleware(...middlewares))
+      : composeWithDevTools(applyMiddleware(...middlewares));
   const store = createStore(reducer, enhancer);
   return store;
 };
@@ -97,3 +98,12 @@ const configureStore = () => {
 - 히스토리가 쌓이면 메모리도 많이 잡아먹고 중앙 데이터가 어떻게 변하는지 보이기 때문에 보안에 취약하다.
 - 따라서 배포용일 땐 데브툴을 연결하지 않는다.
 - 사가나 썽크는 applyMiddleware 배열 안에 넣는다.
+
+2. 포트를 바꾸고 싶을 때 package.json에서 바꾼다
+```
+  "scripts": {
+    "dev": "next -p 3060",
+    "build": "next build"
+  },
+```
+-p가 포트!
