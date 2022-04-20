@@ -127,3 +127,17 @@ const rootReducer = combineReducers({
 ```
 - 리듀서를 합쳐주되, 처음은 index인 이유: 서버사이드 렌더링을 위한 HYDRATE 때문이다.
 - combineReducers를 쓰면 user, post의 initailState를 알아서 합쳐준다.
+
+#20220420
+1.
+```
+pages/index.js
+
+{mainPosts.map((post, index) => (
+        <PostCard key={post.id} post={post} />
+ ))} 
+```
+mainPost[]는 redux에 등록된 post의 초기 Post data.
+
+2. `PostForm.js` 에서 '짹짹'을 누르면 dispatch(addPost); 가 실행되는데, 이때 mainPosts에 spread를 이용해 새로운 게시물을 덧붙혀준다.
+`mainPosts: [dummyPost, ...state.mainPosts],`
