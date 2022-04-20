@@ -149,3 +149,5 @@ mainPost[]는 redux에 등록된 post의 초기 Post data.
     // prev에는 이전 값이 들어있다. (ex: liked)
   }, []);
 ```
+
+4. `role="presentation"` 해당 태그가 스크린리더에서 인식되지 않게 하는 role. 버튼이나 인풋이 아닌 태그를 클릭할 수 있지만, 굳이 클릭할 필요는 없다.
