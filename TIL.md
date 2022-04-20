@@ -146,5 +146,6 @@ mainPost[]는 redux에 등록된 post의 초기 Post data.
 ```
   const onToggleLike = useCallback(() => {
     setLiked((prev) => !prev);
+    // prev에는 이전 값이 들어있다. (ex: liked)
   }, []);
 ```
