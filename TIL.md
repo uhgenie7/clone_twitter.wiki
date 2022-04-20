@@ -141,3 +141,10 @@ mainPost[]는 redux에 등록된 post의 초기 Post data.
 
 2. `PostForm.js` 에서 '짹짹'을 누르면 dispatch(addPost); 가 실행되는데, 이때 mainPosts에 spread를 이용해 새로운 게시물을 덧붙혀준다.
 `mainPosts: [dummyPost, ...state.mainPosts],`
+
+3. 토글 만들기
+```
+  const onToggleLike = useCallback(() => {
+    setLiked((prev) => !prev);
+  }, []);
+```
