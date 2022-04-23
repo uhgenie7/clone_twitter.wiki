@@ -280,3 +280,18 @@ export default function* rootSaga() {
 - throttle: `yield throttle("ADD_POST_REQUEST", addPost, 2000);` 
 2초 동안은 post request는 딱 한 번만 실행된다. 보통은 잘 안 쓰고 takeLatest를 사용하여 서버에서 검증한다.
 디도스 같아질 땐 쓰로틀을 쓴다.
+4. redux 와 saga의 흐름
+- 아이디, 비밀번호 적고 `로그인` 클릭
+- dispatch(loginRequestAction({id, password})); 실행
+- reducer의 LOG_IN_REQUEST 리듀서 스위치 실행 
+- 거의 동시에 saga의 로그인 리퀘스트도 액션이 걸림
+```
+function* watchLogin() {
+  yield takeLatest("LOG_IN_REQUEST", logIn);
+}
+```
+- saga의 logIn 함수 실행
+- 성공하면 logIn 함수에서 'LOG_IN_SUCCESS' 실행
+   -  data: action.data, 로그인 성공이 디스패치
+- 리듀서에서 LOG_IN_SUCCESS 리듀서 스위치 실행
+- 이때 me 에 데이터가 들어가게 되고, isLoggedIn = true 가 된다.
