@@ -269,3 +269,6 @@ export default function* rootSaga() {
 - take: (로그인이라는) 액션이 실행될 때까지 기다리겠다. 액션이 실행되면 그 다음 제너레이터 함수가 실행된다. 즉, 이벤트 리스너 같은 역할을 한다.
 - API는 지연함수가 아니라는 점에 주목한다.
 - put: dispatch 이다.
+- yield take 의 치명적인 단점: 1회용이다. 그러므로 `while(true)` 혹은 `takeEvery` 로 처리한다.
+  - while take : 동기
+  - takeEvery: 비동기
