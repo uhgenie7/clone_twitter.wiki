@@ -230,3 +230,42 @@ g.next();
 ```
 saga에서는 무한 반복되지 않고, 중간에 중단된다.
 이벤트 리스너를 제너라이터를 활용할 수 있다.
+
+3. redux-saga
+- saga effect
+```
+import { all, fork, call, put } from "redux-saga/effects";
+
+function logInAPI() {
+  return axios.post("/api/login");
+}
+
+function* logIn() {
+  const result = yield call(logInAPI);
+}
+
+function* watchLogin() {
+  yield take("LOG_IN", logIn);
+}
+
+function* watchLogout() {
+  yield take("LOG_OUT");
+}
+
+function* watchAddPost() {
+  yield take("ADD_POST");
+}
+
+export default function* rootSaga() {
+  yield all([fork(watchLogin), fork(watchLogout), fork(watchAddPost)]);
+}
+
+```
+- 항상 이펙트 앞에는 yield를 붙혀준다.
+- all: 배열을 받는다. 배열 안에 있는 것들을 한 번에 실행한다.
+- fork: 비동기 함수를 호출한다.
+- call: fork랑 조금 다름. 동기 함수 호출. fork는 지연함수를 받는데, call은 일반 함수를 받는 듯... 결과값이 나올 때까지 기다려준다.
+  - yield call(logInAPI, action.data) : 첫 번째 매개변수: 함수, 두 번째 매개변수 부터는 그 함수의 매개변수.
+- take: (로그인이라는) 액션이 실행될 때까지 기다리겠다. 액션이 실행되면 그 다음 제너레이터 함수가 실행된다. 즉, 이벤트 리스너 같은 역할을 한다.
+- API는 지연함수가 아니라는 점에 주목한다.
+- put: dispatch 이다.
