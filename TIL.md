@@ -159,5 +159,74 @@ mainPost[]는 redux에 등록된 post의 초기 Post data.
   - /g 여러 글자
   - [^\s#] 공백, #만 제외하고 모두
 3. split(/#[^\s#]+/g) -> 공백이 배열에 담겨버림
-3. split(/(#[^\s#]+)/g) -> 스플릿에 정규표현식을 쓰려면 괄호로 감싸주자
+4. split(/(#[^\s#]+)/g) -> 스플릿에 정규표현식을 쓰려면 괄호로 감싸주자
  
+
+# 20220423
+1. 미들웨어: 리덕스의 향상된 기능 추가
+- 리덕스 성크: 리덕스가 비동기 액션을 디스패치 할 수 있도록 도와준다
+  - 하나의 액션에서 디스패치를 여러 번 할 수 있다.
+  - 하나의 비동기 액션 안에 여러 개의 동기 액션을 넣을 수 있다.
+  - axios 요청을 보낼 때, request를 디스패치하고, 성공 액션을 디스패치한다.
+  - 미들웨어는 항상 3단 고차 함수, 화살표 3개를 가진다.
+  - 액션은 원래 객체이지만, 성크에서는 액션이 함수인 경우를 따로 리턴한다. 이때의 함수는 지연함수이므로 액션을 나중에 디스패치한다.
+
+```
+const consoleMiddleware =
+  ({ dispatch, getState }) =>
+  (next) =>
+  (action) => {
+    console.log(action);
+    return next(action);
+  };
+const configureStore = () => {
+  const middlewares = [thunkMiddleware, consoleMiddleware];
+  const enhancer =
+    process.env.NODE_ENV === "production"
+      ? compose(applyMiddleware(...middlewares))
+      : composeWithDevTools(applyMiddleware(...middlewares));
+  const store = createStore(reducer, enhancer);
+  return store;
+};
+```
+
+  - 액션이 실행되기 전에 콘솔을 찍어주는 미들웨어. 미들웨어는 만들기 나름.
+- 리덕스 사가: 딜레이 기능을 넣을 수 있음. 썽크는 setTimeout을 써야함.
+  - 클릭을 두 번 할 경우 take latest 기능이 있어서 첫 번째 요청은 무시한다.
+  - 쓰로틀, 디바운스 등 스크롤 이벤트에 요청 기능이 있는 경우에 유용하다.
+
+2. 제너레이터 이해하기
+```
+const gen = function* () {
+console.log(1);
+yield;
+console.log(2);
+yield;
+console.log(3);
+yield 4;
+}
+const generator = gen();
+generator.next(); 
+// 1
+generator.next(); 
+// 2
+generator.next(); 
+// 3
+// {value: 4}
+generator.next();
+// undefined
+```
+즉, 중단점이 있는 함수이다.
+```
+let i = 0;
+const gen = function*() {
+  while(true) {
+   yield i++;  
+ }
+}
+
+const g = gen();
+g.next();
+```
+saga에서는 무한 반복되지 않고, 중간에 중단된다.
+이벤트 리스너를 제너라이터를 활용할 수 있다.
