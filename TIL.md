@@ -192,7 +192,7 @@ const configureStore = () => {
 
   - 액션이 실행되기 전에 콘솔을 찍어주는 미들웨어. 미들웨어는 만들기 나름.
 - 리덕스 사가: 딜레이 기능을 넣을 수 있음. 썽크는 setTimeout을 써야함.
-  - 클릭을 두 번 할 경우 take latest 기능이 있어서 첫 번째 요청은 무시한다.
+  - 클릭을 두 번 할 경우 takeLatest 기능이 있어서 첫 번째 요청은 무시한다.
   - 쓰로틀, 디바운스 등 스크롤 이벤트에 요청 기능이 있는 경우에 유용하다.
 
 2. 제너레이터 이해하기
@@ -272,3 +272,11 @@ export default function* rootSaga() {
 - yield take 의 치명적인 단점: 1회용이다. 그러므로 `while(true)` 혹은 `takeEvery` 로 처리한다.
   - while take : 동기
   - takeEvery: 비동기
+- takeLeading: 여러 번 요청된 API 중 첫 번째를 실행
+- takeLatest: 여러 번 요청된 API 중 마지막 번째를 실행. 이미 완료된 것은 완료된 것으로 놔둠. 완료되지 않은 것(로딩 중) 기준임. 
+요청이 두 번 갔다면, 응답 하나를 취소하는 것이지, 요청을 취소하진 않는다. 요청은 두 번 모두 간다.
+그러므로 '서버'에 연달아 저장되었는지 확인해야 한다. 새로고침하면 똑같은 것 두 개가 노출될 수 있음.
+이를 방지하기 위해 throttle을 쓴다.
+- throttle: `yield throttle("ADD_POST_REQUEST", addPost, 2000);` 
+2초 동안은 post request는 딱 한 번만 실행된다. 보통은 잘 안 쓰고 takeLatest를 사용하여 서버에서 검증한다.
+디도스 같아질 땐 쓰로틀을 쓴다.
